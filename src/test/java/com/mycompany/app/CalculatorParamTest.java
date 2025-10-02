@@ -40,12 +40,23 @@ public class CalculatorParamTest {
     }
 
 
+    /**
+     * One parameter
+     * @param number
+     */
     @ParameterizedTest
     @ValueSource(ints = {2, 4, 6, 8, 10})
     void shouldReturnEvenResult_whenMultiplyingByTwo(int number) {
+        int result = calc.multiply(number, 2) % 2;
         assertEquals(0, calc.multiply(number, 2) % 2);
     }
 
+    /**
+     * Several parameters
+     * @param a
+     * @param b
+     * @param expected
+     */
     @ParameterizedTest
     @CsvSource({ "5,3,2", "10,4,6", "7,7,0" })
     void shouldReturnExpectedResult_whenSubtracting(int a, int b, int expected) {
